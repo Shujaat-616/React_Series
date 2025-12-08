@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      // function ChatInput() {
+      //   return (
+      //     <div>
+      //       <input />
+      //       <button>Send</button>
+      //     </div>
+      //   );
+      // }
+      // fragments let's us group elements together without creating extra div
+
+      function ChatInput() {
+        return (
+          <>
+            <input
+              placeholder = "Send a message to ChatBot"
+              size = "30"
+            />
+            <button>
+              Send
+            </button>
+          </>
+        );
+      }
+        
+        // const div = (
+        //     <div> 
+        //         {ChatInput()}
+        //         <ChatInput></ChatInput> better way of using components
+        //         <ChatInput/> shortcut for upperline
+        //     </div>
+        // );
+
+        
+        // function ChatMessage() {
+        //   return (
+        //     <div>
+        //       Hello Chatbot
+        //       <img src = "user.png" width = "50" />
+        //     </div>
+        //   );
+        // }
+
+        //making reuseble components
+        function ChatMessage({ message , sender }) {
+          // const message = props.message;
+          //shortcut
+          // const { message } = props;
+
+          // const sender = props.sender;
+          //shortcut
+          // const { sender } = props;
+
+          // even shorter // destructuring 
+          //const { message , sender } = props; this is also not the best practice , we shout destructue it is the parameter
+
+
+
+          // if(sender === 'robot') {
+          //   return (
+          //     <div>
+          //       <img src = "robot.png" width = "50" />
+          //       {message}
+          //   </div>
+          //   );
+          // }
+          
+
+          return (
+            <div>
+              {sender === 'robot' && <img src = "robot.png" width = "50" />}
+              {message}
+              {sender === 'user' && <img src = "user.png" width = "50" />}
+              
+            </div>
+          );
+        }
+
+        function App() {
+          return (
+            <>
+              <ChatInput/>
+
+              <ChatMessage 
+                message = "hello chatbot" 
+                sender = "user"
+              />
+              <ChatMessage 
+                message = "Hello! How can I help you?" 
+                sender = "robot" 
+              />
+              <ChatMessage 
+                message = "can you get me todays date?" 
+                sender = "user" 
+              />
+              <ChatMessage 
+                message = "Today is December 7" 
+                sender = "robot" 
+              />
+            </>
+          );
+        }
+        
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+  </body>
+</html>

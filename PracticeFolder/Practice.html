@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        
+        function Employee(props) {
+          const { name , age , salery } = props;
+          return (
+            <>
+              <h1>name {name} , age{age} , salery {salery}</h1>
+            </>
+          );
+        }
+
+        const button = <button>Click Me</button>
+        // components are function that return html
+        function Car({ brand  , year , carInfo}) {
+          return (
+            <h1>i am a { brand } of year { year }</h1>
+          );
+        }
+        // component inside a component 
+        function Garage() {
+          return (
+            <>
+              <h1>Who lives in my Garage</h1>
+              <Car brand="Ford" year = {1749}/>
+              <Car brand ="audi" year = {1832} />
+              <Employee name = "amit" age = {31} bloodGroup = "A+" salery = {5000} />
+            </>
+          )
+        }
+
+        
+
+        
+        
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<Garage/>);
+
+    </script>
+  </body>
+</html>
